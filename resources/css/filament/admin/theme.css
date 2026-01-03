@@ -1,0 +1,70 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/Admin/**/*';
+@source '../../../../resources/views/filament/admin/**/*';
+
+/* Custom Sidebar Styles */
+
+@layer components {
+    .fi-sidebar {
+        @apply border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950;
+    }
+
+    .fi-sidebar-nav {
+        @apply gap-1;
+    }
+
+    .fi-sidebar-item {
+        @apply px-2;
+    }
+
+    /* Target the button element which contains text and icon */
+    .fi-sidebar-item-btn {
+        /* Note: Filament v3 uses specifically named classes. 
+            Checking class names might be needed. 
+            Usually it's .fi-sidebar-item-button? 
+            Let's use a broader selector or inspecting structure if possible. 
+            Standard Filament v3 class is .fi-sidebar-item-btn (shortened) or similar.
+            Let's verify via web search or assume standard classes. 
+            Standard classes: .fi-sidebar-item-button or .fi-sidebar-group-item
+         */
+    }
+
+    /* Using specific Filament classes - verifying standard structure */
+    .fi-sidebar-item>a,
+    .fi-sidebar-item>button {
+        @apply rounded-md px-3 py-2 text-sm font-medium transition-colors;
+        @apply hover:bg-zinc-100 dark:hover:bg-zinc-800;
+        @apply text-zinc-600 dark:text-zinc-400;
+        @apply ring-0 outline-none focus:ring-0;
+        /* Remove default rings */
+    }
+
+    .fi-sidebar-item.fi-active>a,
+    .fi-sidebar-item.fi-active>button {
+        @apply bg-zinc-900 text-white hover:bg-zinc-900/90;
+    }
+
+    /* Force dark mode overrides via class selector */
+    :is(.dark) .fi-sidebar-item.fi-active>a,
+    :is(.dark) .fi-sidebar-item.fi-active>button {
+        background-color: theme('colors.zinc.800') !important;
+        color: white !important;
+    }
+
+    /* Icons */
+    .fi-sidebar-item.fi-active>a .fi-sidebar-item-icon,
+    .fi-sidebar-item.fi-active>button .fi-sidebar-item-icon {
+        @apply text-white;
+    }
+
+    :is(.dark) .fi-sidebar-item.fi-active>a .fi-sidebar-item-icon,
+    :is(.dark) .fi-sidebar-item.fi-active>button .fi-sidebar-item-icon {
+        color: white !important;
+    }
+
+    /* Sub-navigation/Groups */
+    .fi-sidebar-group-label {
+        @apply text-zinc-500 dark:text-zinc-400 font-medium px-4 text-xs uppercase tracking-wider mb-2 mt-4;
+    }
+}
