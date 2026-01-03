@@ -3,12 +3,13 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>Laravel</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
         <!-- Styles -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -16,7 +17,33 @@
     <body class="antialiased font-sans">
         <div class="bg-gray-50 text-black/50 dark:bg-black dark:text-white/50">
             <img id="background" class="absolute -left-20 top-0 max-w-[877px]" src="https://laravel.com/assets/img/welcome/background.svg" />
-            <div class="relative min-h-screen flex flex-col items-center justify-center selection:bg-[#FF2D20] selection:text-white">
+            
+            <!-- Blog Navigation -->
+            <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-gray-800/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between h-16">
+                        <div class="flex items-center">
+                            <a href="/" wire:navigate class="text-xl font-bold text-gray-900 dark:text-white">
+                                {{ config('app.name', 'Laravel') }}
+                            </a>
+                            <div class="hidden sm:ml-10 sm:flex sm:space-x-8">
+                                <a href="/" wire:navigate class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white px-3 py-2">Home</a>
+                                <a href="{{ route('blog.index') }}" wire:navigate class="text-green-600 dark:text-green-400 px-3 py-2 font-semibold">Blog</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            @auth
+                                <a href="{{ route('dashboard') }}" wire:navigate class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">Dashboard</a>
+                            @else
+                                <a href="{{ route('login') }}" wire:navigate class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">Login</a>
+                                <a href="{{ route('register') }}" wire:navigate class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700">Register</a>
+                            @endauth
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="relative min-h-screen flex flex-col items-center justify-center selection:bg-[#FF2D20] selection:text-white pt-16">
                 <div class="relative w-full max-w-2xl px-6 lg:max-w-7xl">
                     <header class="grid grid-cols-2 items-center gap-2 py-10 lg:grid-cols-3">
                         <div class="flex lg:justify-center lg:col-start-2">
